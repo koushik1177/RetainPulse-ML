@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* RetainPulse Soft Signal Intelligence — Dark Mode (Default) */
+    --canvas: #10131C;
+    --surface-primary: #181D29;
+    --surface-elevated: #181D29;
+    --surface-secondary: #202637;
+    --surface-tertiary: #272F44;
+    --surface-interactive: #2F3952;
+
+    --border-subtle: #2A3143;
+    --border-medium: #37415A;
+    --border-strong: #485574;
+
+    --text-primary: #F3F5FA;
+    --text-muted: #A7B0C2;
+    --text-faint: #687389;
+
+    /* Semantic Soft Signal Accents (No fluorescent green/neon) */
+    --accent-primary: #8C9BFF;
+    --accent-secondary: #54CBB8;
+    --accent-lavender: #B7A5FF;
+    --accent-coral: #FF8888;
+    --accent-amber: #F6AD55;
+
+    /* Tonal Soft Surfaces */
+    --soft-blue: rgba(140, 155, 255, 0.12);
+    --soft-teal: rgba(84, 203, 184, 0.12);
+    --soft-lavender: rgba(183, 165, 255, 0.12);
+    --soft-coral: rgba(255, 136, 136, 0.12);
+    --soft-amber: rgba(246, 173, 85, 0.12);
+
+    /* Text for semantic badges & callouts */
+    --risk-text: #FF8888;
+    --success-text: #54CBB8;
+    --info-text: #8C9BFF;
+    --lavender-text: #B7A5FF;
+
+    /* Legacy & semantic compatibility aliases */
+    --signal-primary: var(--accent-primary);
+    --signal-aqua: var(--accent-secondary);
+    --signal-ultramarine: var(--accent-primary);
+    --signal-coral: var(--accent-coral);
+    --signal-amber: var(--accent-amber);
+    --signal-chartreuse: var(--accent-primary);
+
+    --panel: rgba(24, 29, 41, 0.94);
+    --panel-solid: var(--surface-primary);
+    --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+    --shadow-card: var(--card-shadow);
+  }
+
+  .light-mode {
+    /* RetainPulse Soft Signal Intelligence — Light Mode (Warm Refined Palette) */
+    --canvas: #F6F7FB;
+    --surface-primary: #FFFFFF;
+    --surface-elevated: #FFFFFF;
+    --surface-secondary: #EEF1F8;
+    --surface-tertiary: #E4E8F2;
+    --surface-interactive: #DCE1EE;
+
+    --border-subtle: #E5E8F0;
+    --border-medium: #D5DAE6;
+    --border-strong: #BCC3D4;
+
+    --text-primary: #20263A;
+    --text-muted: #70798D;
+    --text-faint: #98A1B3;
+
+    /* Semantic Soft Signal Accents */
+    --accent-primary: #5267D9;
+    --accent-secondary: #29A89A;
+    --accent-lavender: #7C67E6;
+    --accent-coral: #D94848;
+    --accent-amber: #D97706;
+
+    /* Soft Pastel Surfaces */
+    --soft-blue: #E8EDFF;
+    --soft-teal: #DFF5F0;
+    --soft-lavender: #EEE9FF;
+    --soft-coral: #FCE8E5;
+    --soft-amber: #FEF3C7;
+
+    /* Accessible Text for Badges */
+    --risk-text: #BF4A4A;
+    --success-text: #177D6E;
+    --info-text: #374BB8;
+    --lavender-text: #5E46C7;
+
+    /* Compatibility aliases */
+    --signal-primary: var(--accent-primary);
+    --signal-aqua: var(--accent-secondary);
+    --signal-ultramarine: var(--accent-primary);
+    --signal-coral: var(--accent-coral);
+    --signal-amber: var(--accent-amber);
+    --signal-chartreuse: var(--accent-primary);
+
+    --panel: rgba(255, 255, 255, 0.96);
+    --panel-solid: #FFFFFF;
+    --card-shadow: 0 4px 16px -2px rgba(20, 26, 45, 0.05), 0 1px 3px 0 rgba(20, 26, 45, 0.03);
+    --shadow-card: var(--card-shadow);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbars for internal scrollable panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* Soft Signal Card & Widget Utilities with Boundary Glow Gestures */
+.soft-card {
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.soft-card:hover {
+  border-color: rgba(140, 155, 255, 0.42);
+  box-shadow: 0 0 0 1px rgba(140, 155, 255, 0.25), 0 0 20px -2px rgba(140, 155, 255, 0.18), var(--card-shadow);
+  transform: translateY(-2px);
+}
+
+.light-mode .soft-card:hover {
+  border-color: rgba(82, 103, 217, 0.45);
+  box-shadow: 0 0 0 1px rgba(82, 103, 217, 0.25), 0 0 18px -2px rgba(82, 103, 217, 0.16), 0 8px 24px -4px rgba(20, 26, 45, 0.08);
+  transform: translateY(-2px);
+}
+
+.soft-card-interactive {
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.soft-card-interactive:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary), 0 0 24px -2px rgba(140, 155, 255, 0.28), var(--card-shadow);
+  transform: translateY(-3px);
+}
+
+.light-mode .soft-card-interactive:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary), 0 0 20px -2px rgba(82, 103, 217, 0.24), 0 10px 28px -4px rgba(20, 26, 45, 0.1);
+  transform: translateY(-3px);
+}
+
+/* Micro boundary glow utility for any custom widget or block */
+.glow-boundary {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-boundary:hover {
+  border-color: rgba(140, 155, 255, 0.45) !important;
+  box-shadow: 0 0 0 1px rgba(140, 155, 255, 0.25), 0 0 18px -2px rgba(140, 155, 255, 0.2) !important;
+  transform: translateY(-1.5px);
+}
+
+.light-mode .glow-boundary:hover {
+  border-color: rgba(82, 103, 217, 0.45) !important;
+  box-shadow: 0 0 0 1px rgba(82, 103, 217, 0.22), 0 0 16px -2px rgba(82, 103, 217, 0.16) !important;
+  transform: translateY(-1.5px);
+}
+
+/* Signal telemetry grid pattern */
+.signal-grid {
+  background-size: 28px 28px;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+}
+
+/* Pulse Beacon */
+@keyframes beacon-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+}
+
+.beacon-pulse {
+  animation: beacon-pulse 2.4s infinite ease-in-out;
+}
+
+/* Focus indicators */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "version": "v3.1-Honest-CV",
+  "winner": "Logistic Regression",
+  "winner_reason": "Logistic Regression achieved high held-out test ROC-AUC (0.8457), superior churner recall (90.1%), and direct linear coefficient interpretability.",
+  "roc_auc": 0.8457,
+  "accuracy": 0.6792,
+  "precision": 0.4481,
+  "recall": 0.9011,
+  "f1": 0.5986,
+  "risk_threshold": 0.35,
+  "sample_count": 7043,
+  "train_sample_count": 5634,
+  "test_sample_count": 1409,
+  "confusion_matrix": [
+    [
+      620,
+      415
+    ],
+    [
+      37,
+      337
+    ]
+  ],
+  "comparison": {
+    "Logistic Regression": {
+      "cv_roc_auc": "0.8474 \u00b1 0.0110",
+      "cv_f1": "0.5981 \u00b1 0.0147",
+      "cv_recall": "0.9023 \u00b1 0.0160",
+      "cv_precision": "0.4475 \u00b1 0.0143",
+      "cv_accuracy": "0.6780 \u00b1 0.0163",
+      "test_roc_auc": 0.8457,
+      "test_f1": 0.5986,
+      "test_recall": 0.9011,
+      "test_precision": 0.4481,
+      "test_accuracy": 0.6792,
+      "threshold": 0.35,
+      "confusion_matrix": [
+        [
+          620,
+          415
+        ],
+        [
+          37,
+          337
+        ]
+      ]
+    },
+    "Gradient Boosting": {
+      "cv_roc_auc": "0.8488 \u00b1 0.0108",
+      "cv_f1": "0.5998 \u00b1 0.0095",
+      "cv_recall": "0.8863 \u00b1 0.0215",
+      "cv_precision": "0.4535 \u00b1 0.0090",
+      "cv_accuracy": "0.6862 \u00b1 0.0104",
+      "test_roc_auc": 0.8464,
+      "test_f1": 0.5935,
+      "test_recall": 0.8743,
+      "test_precision": 0.4492,
+      "test_accuracy": 0.682,
+      "threshold": 0.35,
+      "confusion_matrix": [
+        [
+          634,
+          401
+        ],
+        [
+          47,
+          327
+        ]
+      ]
+    }
+  },
+  "explanations": {
+    "roc_auc": "Measures overall ability to distinguish churners from loyal customers across all thresholds.",
+    "accuracy": "Proportion of total customer risk predictions that were correct on held-out test data.",
+    "precision": "Percentage of customers flagged as at-risk who actually churned.",
+    "recall": "Percentage of actual churners that the model correctly identified.",
+    "f1": "Harmonic mean of precision and recall balancing missed churners with false alarms."
+  }
+}
