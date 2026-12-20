@@ -11,6 +11,7 @@ Tests:
 """
 
 import pytest
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from fastapi.testclient import TestClient
@@ -204,7 +205,8 @@ def test_customer_journey_scoring_notes():
 
 def test_explainability_contributions():
     """Verify model-driven reasons computing positive risk contributions."""
-    m = joblib.load("backend/models/churn_model.joblib")
+    model_path = Path(__file__).resolve().parents[1] / "models" / "churn_model.joblib"
+    m = joblib.load(model_path)
     df = pd.DataFrame([{
         "tenure": 1,
         "MonthlyCharges": 110.0,
